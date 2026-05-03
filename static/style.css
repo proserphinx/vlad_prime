@@ -1,0 +1,232 @@
+:root {
+  --anime-bg: url("./wallpaper.jpg");
+  --rainbow-grad: linear-gradient(
+    45deg,
+    #f00,
+    #ffa500,
+    #ff0,
+    #008000,
+    #00f,
+    #4b0082,
+    #f1205b
+  );
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+* {
+  font-family: "Courier New", monospace;
+  font-weight: 600;
+}
+body {
+  background-size: cover;
+}
+#image-line {
+  overflow: hidden;
+  display: flex;
+  width: 30rem;
+  height: 100vh;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+#column1,
+#column2 {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  height: auto;
+  position: relative;
+}
+
+.square,
+.rectangle {
+  height: 25vh;
+  flex-shrink: 0;
+  width: fit-content;
+  min-height: 150px;
+  background-position: center;
+  box-sizing: border-box;
+}
+
+.rectangle {
+  height: 50vh;
+  min-height: 250px;
+}
+
+.square img,
+.rectangle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes scroll-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+.scroll-down {
+  animation: scroll-down 20s linear infinite;
+}
+
+.scroll-up {
+  animation: scroll-up 25s linear infinite;
+}
+#video-player {
+  width: auto;
+  height: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+iframe {
+  border: 10px solid white;
+  border-image: var(--rainbow-grad);
+  border-image-slice: 1;
+}
+
+input {
+  font-size: 30px;
+  box-sizing: border-box;
+  width: 80%;
+  height: 100%;
+  background-color: #f8d6fb;
+  border: 3px solid;
+  border-color: #f75bf5 #ffffff #ffffff #f75bf5;
+  padding: 4px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: #cfa7cc;
+  border: 3px solid;
+  /* Иллюзия объема за счет разных цветов границ */
+  border-color: #ffffff #e03ddd #e03ddd #ffffff;
+  padding: 4px 15px;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  margin-right: 5px;
+  width: 20%;
+}
+button:active {
+  border-color: #e03ddd #ffffff #ffffff #e03ddd;
+  padding: 5px 14px 3px 16px;
+}
+.source {
+  gap: 0.1rem;
+  height: 3rem;
+  display: flex;
+}
+
+.video-background {
+  position: relative;
+  z-index: 0;
+}
+
+.video-background::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+#myVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: -2;
+  /* Ключевое: запрещаем ресайз при изменении DevTools */
+  min-width: 100%;
+  min-height: 100%;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+#gif1 {
+  top: 1rem;
+  left: 35rem;
+}
+#gif2 {
+  max-width: 400px;
+  top: 5rem;
+  left: 85rem;
+}
+#gif3 {
+  max-height: 300px;
+  max-width: 300px;
+  height: 300px;
+  top: 30rem;
+  left: 97rem;
+}
+#gif4 {
+  max-width: 300px;
+  top: 50rem;
+  left: 40rem;
+}
+
+.gif-container {
+  position: relative;
+  max-height: 200px;
+  max-width: 200px;
+  position: absolute;
+  background-color: rgb(0, 0, 255);
+  z-index: 100;
+
+  width: fit-content;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.glitch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gif-element {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}

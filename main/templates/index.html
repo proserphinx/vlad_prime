@@ -1,0 +1,120 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=1.1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>xxxPrimeVladxxx</title>
+  </head>
+  <body>
+    <div class="video-background">
+      {% if wallpaper.is_video %}
+      <video autoplay muted loop id="myVideo">
+        <source src="{{ wallpaper.url.url }}" type="video/mp4" />
+      </video>
+      {% else %}
+      <img src="{{ wallpaper.url.url }}" id="myVideo" />
+      {% endif %}
+    </div>
+    <div
+      id="gif1"
+      class="gif-container"
+      gif-url="{% firstof gifs.pos2.gif.url %}"
+    >
+      <div class="loader">
+        <img
+          src="{% static 'tv_glitch.gif' %}"
+          alt="Loading..."
+          class="glitch"
+        />
+      </div>
+    </div>
+    <div
+      id="gif2"
+      class="gif-container"
+      gif-url="{% firstof gifs.pos1.gif.url %}"
+    >
+      <div class="loader">
+        <img
+          src="{% static 'tv_glitch.gif' %}"
+          alt="Loading..."
+          class="glitch"
+        />
+      </div>
+    </div>
+    <div
+      id="gif3"
+      class="gif-container"
+      gif-url="{% firstof gifs.pos4.gif.url %}"
+    >
+      <div class="loader">
+        <img
+          src="{% static 'tv_glitch.gif' %}"
+          alt="Loading..."
+          class="glitch"
+        />
+      </div>
+    </div>
+    <div
+      id="gif4"
+      class="gif-container"
+      gif-url="{% firstof gifs.pos3.gif.url %}"
+    >
+      <div class="loader">
+        <img
+          src="{% static 'tv_glitch.gif' %}"
+          alt="Loading..."
+          class="glitch"
+        />
+      </div>
+    </div>
+    <div class="main-content">
+      <div id="image-line">
+        <div id="column1" class="scroll-up">
+          {% for img in col1_imgs %}
+          <img src="{{ img.image.url }}" alt="#" />
+          {% endfor %} {% for img in col1_imgs %}
+          <img src="{{ img.image.url }}" alt="#" />
+          {% endfor %}
+        </div>
+        <div id="column2" class="scroll-down">
+          {% for img in col2_imgs %}
+          <img src="{{ img.image.url }}" alt="#" />
+          {% endfor %} {% for img in col2_imgs %}
+          <img src="{{ img.image.url }}" alt="#" />
+          {% endfor %}
+        </div>
+      </div>
+      <div id="video-player">
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/5kMmJJafL-Y?si=jFJ5RMKpOfB-DlVR"
+          title="YouTube video player"
+          frameborder="0"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+            web-share;
+          "
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          id="video"
+        ></iframe>
+        <div class="source">
+          <input type="url" id="source-input" />
+          <button id="source-btn">Нажми меня!</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const gifPath = "{% static 'saulok.gif' %}";
+    </script>
+    <script src="{% static 'main.js' %}"></script>
+  </body>
+</html>
