@@ -45,3 +45,29 @@ source_btn.addEventListener("click", () => {
     alert("Пожалуйста, введите корректную ссылку на YouTube");
   }
 });
+
+// 1. Логика смены видео
+const btn = document.getElementById('source-btn');
+const input = document.getElementById('source-input');
+const video = document.getElementById('video');
+
+btn.addEventListener('click', () => {
+  let url = input.value;
+  // Превращаем обычную ссылку YouTube в embed, если нужно
+  if (url.includes('watch?v=')) {
+    url = url.replace('watch?v=', 'embed/');
+  }
+  video.src = url;
+});
+
+// 2. Логика смены цветов
+const borderColorPick = document.getElementById('border-color-pick');
+const bgColorPick = document.getElementById('bg-color-pick');
+
+borderColorPick.addEventListener('input', (e) => {
+  document.documentElement.style.setProperty('--main-border-color', e.target.value);
+});
+
+bgColorPick.addEventListener('input', (e) => {
+  document.documentElement.style.setProperty('--input-bg', e.target.value);
+});

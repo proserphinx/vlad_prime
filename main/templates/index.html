@@ -87,30 +87,28 @@
         </div>
       </div>
       <div id="video-player">
-        <iframe
-          width="560"
-          height="315"
-          src="https://www.youtube.com/embed/5kMmJJafL-Y?si=jFJ5RMKpOfB-DlVR"
-          title="YouTube video player"
-          frameborder="0"
-          allow="
-            accelerometer;
-            autoplay;
-            clipboard-write;
-            encrypted-media;
-            gyroscope;
-            picture-in-picture;
-            web-share;
-          "
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-          id="video"
-        ></iframe>
-        <div class="source">
-          <input type="url" id="source-input" />
-          <button id="source-btn">Нажми меня!</button>
-        </div>
-      </div>
+  <iframe
+    id="video"
+    width="560"
+    height="315"
+    src="https://www.youtube.com/embed/5kMmJJafL-Y"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+
+  <div class="source">
+    <input type="url" id="source-input" placeholder="Вставь ссылку на видео..." />
+    <button id="source-btn">Загрузить</button>
+  </div>
+
+  <!-- Панель настройки цветов -->
+  <div class="controls">
+    <label>Цвет рамок: <input type="color" id="border-color-pick" value="#f75bf5"></label>
+    <label>Фон инпута: <input type="color" id="bg-color-pick" value="#f8d6fb"></label>
+  </div>
+</div>
     </div>
     <script>
       const gifPath = "{% static 'saulok.gif' %}";

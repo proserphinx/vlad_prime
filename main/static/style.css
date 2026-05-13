@@ -1,15 +1,10 @@
 :root {
-  --anime-bg: url("./wallpaper.jpg");
-  --rainbow-grad: linear-gradient(
-    45deg,
-    #f00,
-    #ffa500,
-    #ff0,
-    #008000,
-    #00f,
-    #4b0082,
-    #f1205b
-  );
+  --main-border-color: #f75bf5;
+  --accent-color: #ffffff;
+  --input-bg: #f8d6fb;
+  --button-bg: #cfa7cc;
+  /* Градиент теперь тоже может использовать переменную */
+  --rainbow-grad: linear-gradient(45deg, var(--main-border-color), #008000, #00f, var(--main-border-color));
 }
 
 html,
@@ -94,49 +89,64 @@ body {
   animation: scroll-up 25s linear infinite;
 }
 #video-player {
-  width: auto;
-  height: auto;
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border-radius: 8px;
 }
+
 iframe {
-  border: 10px solid white;
-  border-image: var(--rainbow-grad);
-  border-image-slice: 1;
+  border: 8px solid var(--main-border-color);
+  /* Если хочешь оставить радугу, используй border-image, 
+     но обычный border легче контролировать по цвету */
+  transition: border-color 0.3s ease;
+}
+
+.source {
+  display: flex;
+  gap: 5px;
 }
 
 input {
-  font-size: 30px;
-  box-sizing: border-box;
-  width: 80%;
-  height: 100%;
-  background-color: #f8d6fb;
-  border: 3px solid;
-  border-color: #f75bf5 #ffffff #ffffff #f75bf5;
-  padding: 4px;
+  flex-grow: 1;
+  background-color: var(--input-bg);
+  border: 3px solid var(--main-border-color);
+  padding: 8px;
   font-size: 14px;
   outline: none;
-  margin-bottom: 10px;
 }
 
 button {
-  background-color: #cfa7cc;
+  background-color: var(--button-bg);
   border: 3px solid;
-  /* Иллюзия объема за счет разных цветов границ */
-  border-color: #ffffff #e03ddd #e03ddd #ffffff;
-  padding: 4px 15px;
-  font-size: 14px;
+  border-color: var(--accent-color) var(--main-border-color) var(--main-border-color) var(--accent-color);
+  padding: 8px 15px;
   cursor: pointer;
-  outline: none;
-  margin-right: 5px;
-  width: 20%;
+  transition: all 0.1s;
 }
+
 button:active {
-  border-color: #e03ddd #ffffff #ffffff #e03ddd;
-  padding: 5px 14px 3px 16px;
+  border-color: var(--main-border-color) var(--accent-color) var(--accent-color) var(--main-border-color);
 }
+
+.controls {
+  margin-top: 10px;
+  font-family: sans-serif;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-around;
+  background: #eee;
+  padding: 5px;
+  border-radius: 4px;
+}
+
 .source {
   gap: 0.1rem;
   height: 3rem;
